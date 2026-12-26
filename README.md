@@ -61,6 +61,7 @@ Recursive Self-Improvement (RSI) refers to processes in which AI systems improve
 - [Infrastructure-level RSI](#infrastructure-level-rsi)
   - [Inference & Serving Engine Self-Improvement](#inference--serving-engine-self-improvement)
   - [Training Infrastructure Self-Improvement](#training-infrastructure-self-improvement)
+  - [GPU Kernel Self-Improvement](#gpu-kernel-self-improvement)
   - [Infrastructure Optimization Benchmarks](#infrastructure-optimization-benchmarks)
 - [Embodied & Physical Self-Improvement](#embodied--physical-self-improvement)
 - [Evolutionary & Open-Ended RSI](#evolutionary--open-ended-rsi)
@@ -401,6 +402,13 @@ Systems that make an existing training job faster by revising launch settings, c
 
 - [InfraRSI: Harnessing Recursive Self-Improvement for Training Infrastructure](https://arxiv.org/abs/2611.11558) - Searches launch settings and allowed code patches for an existing training job, re-verifies finalists against the original task contract, and writes each verified result into a [cross-hardware experience bank](https://github.com/TokenRhythm/InfraRSI/tree/main/infrarsi/experience/seed) that seeds later runs, reporting up to 2.75× speedup across four single- and multi-node workloads while the full run logs and the H100 and H200 hosts are not distributed. (arXiv 2026)
 - [RedRSI-RL: Recursive Self-Improvement of Post-Training Infrastructure via Memory-Driven Evolving Workflows and Runtime Co-Design](https://arxiv.org/abs/2612.18215) - Revises multi-agent post-training workflows using experience from earlier runs and provides four public recipes with simulated performance checks that cannot measure hardware throughput. (arXiv 2026)
+
+### GPU Kernel Self-Improvement
+
+Systems that improve the GPU kernels a model runs on, carrying optimization knowledge from earlier kernels and earlier rounds into later ones.
+
+- [Kernel-Smith: A Unified Recipe for Evolutionary Kernel Optimization](https://arxiv.org/abs/2603.28342) - Maintains a population of executable kernels under compilation, correctness and speedup feedback, then turns correctness-preserving revisions into training signal so the model improves inside later evolutionary rounds, and reports KernelBench results on NVIDIA Triton and MetaX MACA backends while withholding the model weights and agent code. (arXiv 2026)
+- [KernelBlaster: Continual Cross-Task CUDA Optimization via Memory-Augmented In-Context Reinforcement Learning](https://arxiv.org/abs/2602.14293) - Searches CUDA optimizations with profile-guided rollouts that retrieve from a persistent knowledge base, so later tasks start from accumulated experience, and reports geometric-mean speedups of 1.43×, 2.50× and 1.50× over PyTorch on KernelBench Levels 1, 2 and 3 with an Apache-2.0 release that ships the task data, harness and baseline scripts. (arXiv 2026)
 
 ### Infrastructure Optimization Benchmarks
 
